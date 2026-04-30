@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nostalgic Vault - Your Time Capsule</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="noise-overlay"></div>
+  <div class="scanlines"></div>
+
+  <nav class="main-nav">
+    <div class="nav-logo">
+      <span class="logo-icon">&#9200;</span>
+      <span class="logo-text">Nostalgic Vault</span>
+    </div>
+    <button class="nav-btn change-year" id="changeYearBtn" style="display:none;">
+      <span class="btn-icon">&#8634;</span>
+      <span>Change Year</span>
+    </button>
+  </nav>
+
+  <main class="app-container">
+    <section class="year-selector" id="yearSelector">
+      <div class="selector-content">
+        <div class="vault-animation" id="vaultAnimation">
+          <div class="vault-circle">
+            <span class="vault-icon">&#128272;</span>
+          </div>
+          <div class="vault-ring"></div>
+          <div class="vault-ring ring-2"></div>
+        </div>
+        <h1 class="main-title">Enter Your Year</h1>
+        <p class="subtitle">Unlock the memories, culture, and moments that defined a generation</p>
+        
+        <div class="year-input-container">
+          <div class="year-input-wrapper">
+            <input 
+              type="number" 
+              id="yearInput" 
+              class="year-input" 
+              placeholder="1990" 
+              min="1960" 
+              max="2024"
+              autocomplete="off"
+            >
+            <label class="year-label">YEAR</label>
+          </div>
+          <button class="explore-btn" id="exploreBtn">
+            <span class="btn-text">Open the Vault</span>
+            <span class="btn-arrow">&#10140;</span>
+          </button>
+        </div>
+
+        <div class="quick-years">
+          <span class="quick-label">Popular Years:</span>
+          <div class="quick-year-list">
+            <button class="quick-year" data-year="2024">2024</button>
+            <button class="quick-year" data-year="2020">2020</button>
+            <button class="quick-year" data-year="2015">2015</button>
+            <button class="quick-year" data-year="2010">2010</button>
+            <button class="quick-year" data-year="2005">2005</button>
+            <button class="quick-year" data-year="1999">1999</button>
+            <button class="quick-year" data-year="1995">1995</button>
+            <button class="quick-year" data-year="1990">1990</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="vault-content" id="vaultContent" style="display:none;">
+      <div class="content-header">
+        <div class="year-display">
+          <span class="year-prefix">The Year</span>
+          <h1 class="display-year" id="displayYear">2024</h1>
+          <p class="year-slogan" id="yearSlogan"></p>
+        </div>
+        <div class="vibe-badge" id="vibeBadge"></div>
+      </div>
+
+      <div class="category-nav">
+        <button class="category-tab active" data-category="all">
+          <span class="tab-icon">&#10024;</span>
+          <span class="tab-label">All</span>
+        </button>
+        <button class="category-tab" data-category="movies">
+          <span class="tab-icon">&#127916;</span>
+          <span class="tab-label">Movies</span>
+        </button>
+        <button class="category-tab" data-category="songs">
+          <span class="tab-icon">&#127925;</span>
+          <span class="tab-label">Music</span>
+        </button>
+        <button class="category-tab" data-category="tech">
+          <span class="tab-icon">&#128187;</span>
+          <span class="tab-label">Tech</span>
+        </button>
+        <button class="category-tab" data-category="sports">
+          <span class="tab-icon">&#9917;</span>
+          <span class="tab-label">Sports</span>
+        </button>
+        <button class="category-tab" data-category="fashion">
+          <span class="tab-icon">&#128087;</span>
+          <span class="tab-label">Fashion</span>
+        </button>
+        <button class="category-tab" data-category="events">
+          <span class="tab-icon">&#128196;</span>
+          <span class="tab-label">Events</span>
+        </button>
+      </div>
+
+      <div class="categories-container" id="categoriesContainer">
+        <div class="category-section" data-section="movies">
+          <div class="section-header">
+            <span class="section-icon">&#127916;</span>
+            <h2 class="section-title">Movies That Defined the Year</h2>
+          </div>
+          <div class="cards-grid" id="moviesGrid"></div>
+        </div>
+
+        <div class="category-section" data-section="songs">
+          <div class="section-header">
+            <span class="section-icon">&#127925;</span>
+            <h2 class="section-title">Songs Everyone Knew</h2>
+          </div>
+          <div class="cards-grid" id="songsGrid"></div>
+        </div>
+
+        <div class="category-section" data-section="tech">
+          <div class="section-header">
+            <span class="section-icon">&#128187;</span>
+            <h2 class="section-title">Tech That Changed Everything</h2>
+          </div>
+          <div class="cards-grid" id="techGrid"></div>
+        </div>
+
+        <div class="category-section" data-section="sports">
+          <div class="section-header">
+            <span class="section-icon">&#9917;</span>
+            <h2 class="section-title">Sports Moments We Remember</h2>
+          </div>
+          <div class="cards-grid" id="sportsGrid"></div>
+        </div>
+
+        <div class="category-section" data-section="fashion">
+          <div class="section-header">
+            <span class="section-icon">&#128087;</span>
+            <h2 class="section-title">Fashion Trends of the Era</h2>
+          </div>
+          <div class="cards-grid" id="fashionGrid"></div>
+        </div>
+
+        <div class="category-section" data-section="events">
+          <div class="section-header">
+            <span class="section-icon">&#128196;</span>
+            <h2 class="section-title">Historic Events That Shaped the World</h2>
+          </div>
+          <div class="cards-grid" id="eventsGrid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-content">
+      <div class="loading-spinner">
+        <div class="spinner-ring"></div>
+        <div class="spinner-ring ring-2"></div>
+        <div class="spinner-ring ring-3"></div>
+        <span class="spinner-icon">&#9200;</span>
+      </div>
+      <p class="loading-text">Opening the vault...</p>
+    </div>
+  </div>
+
+  <footer class="main-footer">
+    <p>Nostalgic Vault &mdash; Preserving memories, one year at a time</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
